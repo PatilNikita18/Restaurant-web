@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spice Garden — Authentic North Bengal Cuisine</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0E0C0A;
+    --bg2: #151210;
+    --card: #1A1612;
+    --gold: #C9882A;
+    --gold-light: #E8B96A;
+    --cream: #F5EDD8;
+    --muted: #7A6F62;
+    --red: #C0392B;
+    --border: rgba(201,136,42,0.18);
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 3rem;
+    background: rgba(14,12,10,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--gold-light);
+    letter-spacing: 0.03em;
+  }
+
+  .nav-logo span { color: var(--cream); font-style: italic; }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .nav-cta {
+    background: var(--gold); color: #000;
+    padding: 0.5rem 1.2rem; border-radius: 2px;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* HERO */
+  #home {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+    padding: 7rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 80%, rgba(201,136,42,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 20% 20%, rgba(192,57,43,0.08) 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9882A' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .hero-tag {
+    position: relative; z-index: 1;
+    display: inline-block;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); border: 1px solid var(--border);
+    padding: 0.35rem 1rem; border-radius: 2px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .hero-title {
+    position: relative; z-index: 1;
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 9vw, 6.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .hero-title em {
+    font-style: italic; color: var(--gold-light);
+  }
+
+  .hero-sub {
+    position: relative; z-index: 1;
+    font-size: 1.05rem; color: var(--muted); max-width: 440px;
+    margin: 1.2rem auto 2.5rem;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-btns {
+    position: relative; z-index: 1;
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--gold); color: #0E0C0A;
+    padding: 0.85rem 2rem; border-radius: 2px;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-ghost {
+    border: 1px solid var(--border); color: var(--cream);
+    padding: 0.85rem 2rem; border-radius: 2px;
+    font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;
+    text-decoration: none; transition: border-color 0.2s, transform 0.15s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); transform: translateY(-1px); }
+
+  .hero-divider {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; gap: 1.2rem;
+    margin-top: 4rem; color: var(--muted); font-size: 12px; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .hero-divider::before, .hero-divider::after {
+    content: ''; flex: 1; max-width: 80px;
+    height: 1px; background: var(--border);
+  }
+
+  .stats {
+    position: relative; z-index: 1;
+    display: flex; gap: 3rem; flex-wrap: wrap; justify-content: center;
+    margin-top: 1.5rem;
+    animation: fadeUp 0.7s 0.5s ease both;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2rem; color: var(--gold-light); display: block;
+  }
+  .stat-label { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; }
+
+  .section-tag {
+    font-size: 11px; color: var(--gold); letter-spacing: 0.18em;
+    text-transform: uppercase; margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--cream); margin-bottom: 1rem; line-height: 1.15;
+  }
+
+  .section-title em { color: var(--gold-light); font-style: italic; }
+
+  .section-desc { color: var(--muted); max-width: 520px; font-size: 15px; line-height: 1.75; }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  /* ABOUT */
+  #about { background: var(--bg2); }
+
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+  }
+
+  .about-image-wrap {
+    position: relative;
+  }
+
+  .about-img-placeholder {
+    width: 100%; height: 380px;
+    background: linear-gradient(135deg, #1A1612 0%, #231C14 50%, #1A1612 100%);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 1rem;
+    color: var(--muted);
+  }
+
+  .about-img-placeholder .icon { font-size: 3.5rem; }
+
+  .about-badge {
+    position: absolute; bottom: -1.5rem; right: -1.5rem;
+    background: var(--gold); color: #000;
+    width: 100px; height: 100px; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: var(--font-display); text-align: center;
+    box-shadow: 0 8px 30px rgba(201,136,42,0.35);
+  }
+
+  .about-badge strong { font-size: 1.8rem; line-height: 1; }
+  .about-badge span { font-size: 10px; font-style: italic; }
+
+  .about-features { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+
+  .feature-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: 4px; background: var(--card);
+  }
+
+  .feature-icon {
+    font-size: 1.5rem; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .feature-title { font-weight: 500; color: var(--cream); margin-bottom: 2px; font-size: 14px; }
+  .feature-desc { font-size: 13px; color: var(--muted); }
+
+  /* MENU */
+  #menu { background: var(--bg); }
+
+  .menu-tabs {
+    display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem;
+  }
+
+  .tab-btn {
+    padding: 0.5rem 1.3rem; border-radius: 2px;
+    border: 1px solid var(--border);
+    background: transparent; color: var(--muted);
+    font-family: var(--font-body); font-size: 13px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.2s;
+  }
+
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--gold); color: #000; border-color: var(--gold);
+  }
+
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .menu-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 4px; padding: 1.4rem;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative; overflow: hidden;
+  }
+
+  .menu-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0; transition: opacity 0.2s;
+  }
+
+  .menu-card:hover { border-color: rgba(201,136,42,0.4); transform: translateY(-2px); }
+  .menu-card:hover::before { opacity: 1; }
+
+  .menu-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; }
+
+  .menu-name {
+    font-family: var(--font-display); font-size: 1.05rem;
+    color: var(--cream); flex: 1;
+  }
+
+  .menu-price {
+    font-family: var(--font-display); color: var(--gold-light);
+    font-size: 1.05rem; white-space: nowrap; margin-left: 1rem;
+  }
+
+  .menu-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 0.8rem; }
+
+  .menu-badges { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .menu-badge {
+    font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 2px 7px; border-radius: 2px; font-weight: 500;
+  }
+  .badge-veg { background: rgba(46,204,113,0.15); color: #2ECC71; }
+  .badge-spicy { background: rgba(192,57,43,0.15); color: #E74C3C; }
+  .badge-chef { background: rgba(201,136,42,0.15); color: var(--gold-light); }
+  .badge-popular { background: rgba(155,89,182,0.15); color: #BDC3F7; }
+
+  /* CONTACT */
+  #contact { background: var(--bg2); }
+
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1.2fr;
+    gap: 3.5rem; align-items: start;
+  }
+
+  .contact-info-items { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+
+  .contact-info-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--border); border-radius: 4px;
+    background: var(--card);
+  }
+
+  .ci-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+
+  .ci-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 3px; }
+  .ci-value { color: var(--cream); font-size: 14px; line-height: 1.5; }
+
+  /* FORM */
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .form-group label {
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500;
+  }
+
+  .form-group input, .form-group select, .form-group textarea {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 3px; padding: 0.75rem 1rem;
+    color: var(--cream); font-family: var(--font-body); font-size: 14px;
+    outline: none; transition: border-color 0.2s;
+    resize: vertical;
+  }
+
+  .form-group input::placeholder, .form-group textarea::placeholder {
+    color: var(--muted);
+  }
+
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+
+  .form-group select option { background: #1A1612; }
+
+  .form-submit {
+    background: var(--gold); color: #0E0C0A;
+    border: none; padding: 0.9rem 2rem; border-radius: 2px;
+    font-family: var(--font-body); font-size: 13px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s, transform 0.15s;
+    align-self: flex-start; margin-top: 0.5rem;
+  }
+
+  .form-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .form-note { font-size: 12px; color: var(--muted); margin-top: 0.4rem; }
+
+  /* MAP */
+  #map-section { background: var(--bg); padding: 0; }
+
+  .map-header {
+    padding: 4rem 2rem 2rem;
+    text-align: center;
+  }
+
+  .map-container {
+    width: 100%;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .map-placeholder {
+    background: var(--card);
+    height: 380px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 1rem;
+    color: var(--muted);
+  }
+
+  .map-placeholder .map-icon { font-size: 3rem; }
+  .map-placeholder p { font-size: 14px; max-width: 380px; text-align: center; line-height: 1.6; }
+  .map-placeholder code {
+    background: var(--bg2); padding: 0.3rem 0.7rem;
+    border-radius: 3px; font-size: 12px; color: var(--gold-light);
+    display: block; margin-top: 0.5rem;
+  }
+
+  /* WHATSAPP FLOATING */
+  .whatsapp-float {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+    background: #25D366; color: #fff;
+    width: 58px; height: 58px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    text-decoration: none; font-size: 1.7rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: pulse-wa 2.5s infinite;
+  }
+
+  .whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 30px rgba(37,211,102,0.5);
+    animation: none;
+  }
+
+  .whatsapp-tooltip {
+    position: absolute; right: 70px;
+    background: #fff; color: #111;
+    padding: 0.4rem 0.9rem; border-radius: 20px;
+    font-size: 13px; font-weight: 500; white-space: nowrap;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.2s; font-family: var(--font-body);
+  }
+
+  .whatsapp-float:hover .whatsapp-tooltip { opacity: 1; }
+
+  /* FOOTER */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.3rem; color: var(--gold-light);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-tagline { font-size: 13px; color: var(--muted); margin-bottom: 1.2rem; }
+
+  .footer-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .footer-links a { font-size: 12px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold-light); }
+
+  .footer-copy { font-size: 12px; color: rgba(122,111,98,0.6); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse-wa {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 4px 30px rgba(37,211,102,0.7); }
+  }
+
+  /* DIVIDER ORNAMENT */
+  .ornament {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 2.5rem 0;
+  }
+  .ornament::before, .ornament::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+  .ornament span { color: var(--gold); font-size: 1rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.2rem; }
+    .nav-links { display: none; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .about-badge { right: 0; bottom: -1rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Spice<span> Garden</span></div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/919800000000?text=Hi!+I'd+like+to+book+a+table+at+Spice+Garden" class="nav-cta" target="_blank">Reserve Table</a>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-tag">Est. 2010 · Siliguri, West Bengal</div>
+  <h1 class="hero-title">Taste the <em>Flavours</em><br>of North Bengal</h1>
+  <p class="hero-sub">Authentic recipes, fresh local ingredients, and the warmth of traditional North Bengali hospitality — in the heart of Siliguri.</p>
+  <div class="hero-btns">
+    <a href="#menu" class="btn-primary">View Menu</a>
+    <a href="#contact" class="btn-ghost">Book a Table</a>
+  </div>
+  <div class="hero-divider">Our highlights</div>
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-num">15+</span>
+      <span class="stat-label">Years serving</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">80+</span>
+      <span class="stat-label">Dishes on menu</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">4.8★</span>
+      <span class="stat-label">Google rating</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">500+</span>
+      <span class="stat-label">Happy guests/month</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-wrap">
+        <div class="about-img-placeholder">
+          <div class="icon">🍛</div>
+          <p style="font-size:13px;text-align:center;">Replace with a real restaurant photo<br>(upload to WordPress Media Library)</p>
+        </div>
+        <div class="about-badge">
+          <strong>15+</strong>
+          <span>Years of<br>flavour</span>
+        </div>
+      </div>
+      <div>
+        <p class="section-tag">Our Story</p>
+        <h2 class="section-title">From a Small Kitchen<br>to <em>Siliguri's Favourite</em></h2>
+        <p class="section-desc">Spice Garden was born in 2010 from a dream — to bring the rich, layered flavours of North Bengal's home kitchens to a wider table. Founded by Chef Ramesh Chettri, we've stayed true to our roots: hand-ground masalas, seasonal vegetables from local farms, and recipes passed down three generations.</p>
+        <div class="ornament"><span>✦</span></div>
+        <div class="about-features">
+          <div class="feature-item">
+            <div class="feature-icon">🌿</div>
+            <div>
+              <div class="feature-title">Farm-Fresh Ingredients</div>
+              <div class="feature-desc">Vegetables sourced directly from Jalpaiguri farms every morning. No frozen, no compromise.</div>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">👨‍🍳</div>
+            <div>
+              <div class="feature-title">Expert Chefs</div>
+              <div class="feature-desc">Our kitchen team has 60+ combined years of experience in traditional North Bengali and Indian cuisine.</div>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🏡</div>
+            <div>
+              <div class="feature-title">Warm Ambience</div>
+              <div class="feature-desc">Seats 80 guests across two halls — perfect for families, corporate lunches, and celebrations.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="container">
+    <p class="section-tag">What We Serve</p>
+    <h2 class="section-title">Our <em>Menu</em></h2>
+    <p class="section-desc">A curated selection of North Bengal's finest dishes — from street-style snacks to slow-cooked curries.</p>
+
+    <div class="ornament"><span>✦</span></div>
+
+    <div class="menu-tabs">
+      <button class="tab-btn active">Starters</button>
+      <button class="tab-btn">Main Course</button>
+      <button class="tab-btn">Thali</button>
+      <button class="tab-btn">Beverages</button>
+      <button class="tab-btn">Desserts</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+
+      <!-- Starters -->
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <div class="menu-name">Chicken Momos</div>
+          <div class="menu-price">₹120</div>
+        </div>
+        <p class="menu-desc">Steamed dumplings stuffed with minced chicken, ginger, and fresh herbs. Served with our house-made tomato-chilli chutney.</p>
+        <div class="menu-badges"><span class="menu-badge badge-spicy">Spicy</span><span class="menu-badge badge-popular">Popular</span></div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <div class="menu-name">Veg Momos</div>
+          <div class="menu-price">₹90</div>
+        </div>
+        <p class="menu-desc">Delicate steamed dumplings with a filling of cabbage, carrots, and paneer. Light, healthy, and incredibly tasty.</p>
+        <div class="menu-badges"><span class="menu-badge badge-veg">Veg</span><span class="menu-badge badge-popular">Popular</span></div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <div class="menu-name">Chilli Chicken Dry</div>
+          <div class="menu-price">₹180</div>
+        </div>
+        <p class="menu-desc">Crispy fried chicken tossed in a bold Indo-Chinese sauce with bell peppers, onions, and a fiery chilli kick.</p>
+        <div class="menu-badges"><span class="menu-badge badge-spicy">Spicy</span><span class="menu-badge badge-chef">Chef's Pick</span></div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <div class="menu-name">Aloo Dum Starter</div>
+          <div class="menu-price">₹80</div>
+        </div>
+        <p class="menu-desc">Baby potatoes slow-cooked in a rich, tangy gravy of tomatoes and spices. A North Bengal roadside classic, elevated.</p>
+        <div class="menu-badges"><span class="menu-badge badge-veg">Veg</span></div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <div class="menu-name">Pork Thupka Soup</div>
+          <div class="menu-price">₹140</div>
+        </div>
+        <p class="menu-desc">Hearty Himalayan-style noodle soup with tender pork, hand-pulled noodles, and aromatic broth. Perfect for monsoon evenings.</p>
+        <div class="menu-badges"><span class="menu-badge badge-chef">Chef's Pick</span></div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <div class="menu-name">Fish Cutlet</div>
+          <div class="menu-price">₹130</div>
+        </div>
+        <p class="menu-desc">Freshwater fish from the Teesta river, spiced and crumb-fried to golden perfection. Served with mustard dip.</p>
+        <div class="menu-badges"><span class="menu-badge badge-popular">Popular</span></div>
+      </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:2.5rem;">
+      <a href="#contact" class="btn-ghost">Ask for Full Menu → WhatsApp Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- MAP SECTION -->
+<div id="map-section">
+  <div class="map-header">
+    <p class="section-tag">Find Us</p>
+    <h2 class="section-title">We're Easy to <em>Locate</em></h2>
+    <p class="section-desc" style="margin:0 auto;">Near Matigara Chowk, Hill Cart Road, Siliguri — 10 minutes from NJP Railway Station.</p>
+  </div>
+  <div class="map-container">
+    <!-- 
+      HOW TO REPLACE THIS IN WORDPRESS/ELEMENTOR:
+      1. Go to Google Maps → Search your location
+      2. Click Share → Embed a map → Copy iframe
+      3. In Elementor → drag HTML widget here → paste iframe
+      The iframe should look like:-->
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3727.1773254193504!2d74.77571037502787!3d20.905184280713378!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bdecfa578f8110f%3A0xede42186f1d07ee6!2sCafe%20Treat%20N%20Joy!5e0!3m2!1sen!2sin!4v1779877310912!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    
+    <!-- <div class="map-placeholder">
+      <div class="map-icon">📍</div>
+      <p>Google Maps will appear here.<br>In WordPress Elementor, drag an <strong style="color:var(--cream);">HTML Widget</strong> and paste the Google Maps embed code.</p>
+      <code>Spice Garden, Hill Cart Road, Siliguri — 734001</code>
+    </div> -->
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <p class="section-tag">Get in Touch</p>
+        <h2 class="section-title">Reserve a Table or<br><em>Send an Enquiry</em></h2>
+        <p class="section-desc">Walk-ins welcome. For groups of 10+, please call or WhatsApp us to arrange seating in advance.</p>
+
+        <div class="contact-info-items">
+          <div class="contact-info-item">
+            <div class="ci-icon">📍</div>
+            <div>
+              <div class="ci-label">Address</div>
+              <div class="ci-value">Near Matigara Chowk, Hill Cart Road<br>Siliguri, West Bengal — 734001</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon">📞</div>
+            <div>
+              <div class="ci-label">Phone / WhatsApp</div>
+              <div class="ci-value">+91 98000 00000</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon">🕐</div>
+            <div>
+              <div class="ci-label">Opening Hours</div>
+              <div class="ci-value">Mon – Sat: 11:00 AM – 10:30 PM<br>Sunday: 12:00 PM – 9:30 PM</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon">📧</div>
+            <div>
+              <div class="ci-label">Email</div>
+              <div class="ci-value">hello@spicegarden.in</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:4px;padding:2rem;">
+          <h3 style="font-family:var(--font-display);font-size:1.3rem;color:var(--cream);margin-bottom:1.5rem;">Book a Table</h3>
+          <!-- In WordPress, replace this form with a WPForms Lite widget in Elementor -->
+          <form class="contact-form" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" placeholder="Rahul Sharma" required>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="+91 98765 43210" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="date">Date</label>
+                <input type="date" id="date" required>
+              </div>
+              <div class="form-group">
+                <label for="guests">No. of Guests</label>
+                <select id="guests">
+                  <option value="">Select</option>
+                  <option>1–2 guests</option>
+                  <option>3–5 guests</option>
+                  <option>6–10 guests</option>
+                  <option>10+ guests</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="message">Special Request (optional)</label>
+              <textarea id="message" rows="3" placeholder="Anniversary dinner, need a quiet corner table..."></textarea>
+            </div>
+            <button type="submit" class="form-submit">Send Reservation →</button>
+            <p class="form-note">Or WhatsApp us directly for instant confirmation</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Spice Garden</div>
+  <p class="footer-tagline">Authentic North Bengal Cuisine · Siliguri</p>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#contact">Contact</a>
+    <a href="https://wa.me/919800000000" target="_blank">WhatsApp</a>
+  </div>
+  <p class="footer-copy">© 2025 Spice Garden Restaurant · Hill Cart Road, Siliguri · All rights reserved</p>
+</footer>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a class="whatsapp-float" href="https://wa.me/919800000000?text=Hi!+I'd+like+to+book+a+table+at+Spice+Garden" target="_blank" aria-label="Chat on WhatsApp">
+  <span class="whatsapp-tooltip">Chat with us!</span>
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // Form submission
+  function handleSubmit(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+    const date = document.getElementById('date').value;
+    const guests = document.getElementById('guests').value;
+    const msg = document.getElementById('message').value;
+    const wa = `https://wa.me/919800000000?text=Hi+Spice+Garden!+I'd+like+to+book+a+table.%0AName:+${encodeURIComponent(name)}%0APhone:+${encodeURIComponent(phone)}%0ADate:+${encodeURIComponent(date)}%0AGuests:+${encodeURIComponent(guests)}%0ANote:+${encodeURIComponent(msg)}`;
+    alert('Booking received! We\'ll confirm via WhatsApp shortly. Redirecting you to WhatsApp now...');
+    window.open(wa, '_blank');
+    e.target.reset();
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animation = 'fadeUp 0.6s ease forwards';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.menu-card, .feature-item, .contact-info-item').forEach(el => {
+    el.style.opacity = '0';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
